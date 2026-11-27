@@ -25,4 +25,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.14.0-ci target/release/cargo-geiger --title "cargo-geiger 0.14.0 (CI build)" --notes "Built from rust-secure-code/cargo-geiger tag geiger-0.14.0 on ubuntu-latest." || gh release upload v0.14.0-ci target/release/cargo-geiger --clobber
+          gh release create v0.14.0-ci target/release/cargo-geiger --repo namilaze-gif/cargo-geiger-ci-build --title "cargo-geiger 0.14.0 (CI build)" --notes "Built from rust-secure-code/cargo-geiger tag geiger-0.14.0 on ubuntu-latest." || gh release upload v0.14.0-ci target/release/cargo-geiger --repo namilaze-gif/cargo-geiger-ci-build --clobber
