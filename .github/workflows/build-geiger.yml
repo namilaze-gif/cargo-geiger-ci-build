@@ -1,0 +1,28 @@
+---
+name: Build cargo-geiger
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rust-secure-code/cargo-geiger
+          ref: geiger-0.14.0
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cargo-geiger-0.14.0-linux-x86_64
+          path: target/release/cargo-geiger
+      - name: Create release with binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.14.0-ci target/release/cargo-geiger --title "cargo-geiger 0.14.0 (CI build)" --notes "Built from rust-secure-code/cargo-geiger tag geiger-0.14.0 on ubuntu-latest." || gh release upload v0.14.0-ci target/release/cargo-geiger --clobber
